@@ -6,29 +6,36 @@ import getRecipeFromChefClaude from '../ai';
 
 export default function Main() {
 	const [ingredients, setIngredients] = useState([
-		'pasta',
-		'chicken',
+		'lamb',
+		'water',
+		'salt',
+		'black pepper',
 		'tomatoes',
-		'mustard',
+		'rice',
 	]);
-	const [recipeShown, setRecipeShown] = useState(false);
+	const [recipe, setRecipe] = useState('');
+
+	/*
+	 	'lamb',
+		'water',
+		'salt',
+		'black pepper',
+		'tomatoes',
+		'rice',
+	*/
 
 	async function getRecipe() {
 		const recipeMarkDown = await getRecipeFromChefClaude(ingredients);
-		console.log(recipeMarkDown);
+		setRecipe(recipeMarkDown);
 	}
 
 	return (
 		<main>
 			<Form setIngredients={setIngredients} />
 			{ingredients.length ? (
-				<IngredientsList
-					ingredients={ingredients}
-					setRecipeShown={setRecipeShown}
-					getRecipe={getRecipe}
-				/>
+				<IngredientsList ingredients={ingredients} getRecipe={getRecipe} />
 			) : null}
-			{recipeShown ? <ClaudeRecipe /> : null}
+			{recipe ? <ClaudeRecipe recipe={recipe} /> : null}
 		</main>
 	);
 }
