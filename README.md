@@ -1,13 +1,48 @@
-# React + Vite
+👨‍🍳 Chef Claude – AI Recipe Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Chef Claude is a React + Vite application that lets users enter a list of ingredients and generates a full recipe using the Anthropic Claude AI API. It comes with a lightweight Express server to securely handle API calls, smooth animations via Framer Motion, and clean markdown recipe rendering via react-markdown.
 
-Currently, two official plugins are available:
+✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🥕 Add any ingredients you have on hand
 
-## Expanding the ESLint configuration
+📋 Ingredient list dynamically updates
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# chef-claude-app
+🤖 Uses Claude AI to generate creative recipes
+
+🍳 Produces structured output (title, ingredients list, steps)
+
+📝 Recipe is displayed with proper formatting using react-markdown
+
+🎬 Smooth UI animations with Framer Motion
+
+🔐 Backend server keeps your API key safe
+
+⚡ Fast development environment powered by Vite
+
+🛠️ Tech Stack
+
+React 19
+
+Vite
+
+Framer Motion (animations)
+
+react-markdown (recipe formatting)
+
+@anthropic-ai/sdk
+
+📦 Installation & Setup
+
+Clone the project:
+
+git clone https://github.com/Sultan-Bakhytzhanov/chef-claude.git
+cd chef-claude
+
+Install dependencies:
+
+npm install
+
+Run the app:
+
+npm run dev

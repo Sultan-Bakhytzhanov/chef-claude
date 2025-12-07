@@ -1,28 +1,27 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import ClaudeRecipe from './ClaudeRecipe';
 import IngredientsList from './IngredientsList';
 import Form from './Form';
 import getRecipeFromChefClaude from '../ai';
 
+/*
+	 'lamb',
+	'water',
+	'salt',
+	'black pepper',
+	'tomatoes',
+	'rice',
+*/
 export default function Main() {
-	const [ingredients, setIngredients] = useState([
-		'lamb',
-		'water',
-		'salt',
-		'black pepper',
-		'tomatoes',
-		'rice',
-	]);
+	const [ingredients, setIngredients] = useState([]);
 	const [recipe, setRecipe] = useState('');
+	const recipeSection = useRef(null);
 
-	/*
-	 	'lamb',
-		'water',
-		'salt',
-		'black pepper',
-		'tomatoes',
-		'rice',
-	*/
+	useEffect(() => {
+		if (recipe && recipeSection.current) {
+			recipeSection.current.scrollIntoView();
+		}
+	}, [recipe]);
 
 	async function getRecipe() {
 		const recipeMarkDown = await getRecipeFromChefClaude(ingredients);
@@ -33,7 +32,11 @@ export default function Main() {
 		<main>
 			<Form setIngredients={setIngredients} />
 			{ingredients.length ? (
-				<IngredientsList ingredients={ingredients} getRecipe={getRecipe} />
+				<IngredientsList
+					ref={recipeSection}
+					ingredients={ingredients}
+					getRecipe={getRecipe}
+				/>
 			) : null}
 			{recipe ? <ClaudeRecipe recipe={recipe} /> : null}
 		</main>
